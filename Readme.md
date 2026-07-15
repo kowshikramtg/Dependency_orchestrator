@@ -2,7 +2,7 @@
 
 # Development Dependency Manager
 
-### *A Unified Dependency Orchestration Platform for Modern Development Environments*
+### _A Unified Dependency Orchestration Platform for Modern Development Environments_
 
 </p>
 
@@ -150,40 +150,109 @@ G --> J[Future Adapters]
 
 # System Architecture
 
+The platform follows a modular, service-oriented architecture in which each subsystem owns a single responsibility while communicating through well-defined interfaces. Projects never access package managers or the dependency repository directly. Instead, every request passes through the orchestration layer responsible for scanning, resolution, provisioning, runtime isolation, metadata management, and lifecycle maintenance.
+
 ```mermaid
-graph LR
+flowchart TB
 
-Project --> Scanner
+    %% ---------- User Layer ----------
+    subgraph USER["Developer Interface"]
+        CLI["CLI"]
+        GUI["Desktop Application"]
+    end
 
-Scanner --> Repository
+    %% ---------- Core ----------
+    subgraph CORE["Development Dependency Manager"]
 
-Repository --> Runtime
+        ORCH["Orchestrator"]
 
-Runtime --> Metadata
+        SCANNER["Project Scanner"]
 
-Metadata --> Repository
+        PARSER["Manifest Parser"]
 
-Repository --> Node
+        ADAPTER["Ecosystem Adapter Manager"]
 
-Repository --> Python
+        RESOLVER["Dependency Resolution Engine"]
 
-Repository --> Java
+        REPOSITORY["Repository Manager"]
+
+        RUNTIME["Runtime Provisioning Engine"]
+
+        METADATA["Metadata Manager"]
+
+        LIFECYCLE["Dependency Lifecycle Manager"]
+
+    end
+
+    %% ---------- Storage ----------
+    subgraph STORAGE["Persistent Storage"]
+
+        LIBRARY["Global Dependency Repository"]
+
+        DATABASE["Metadata Database"]
+
+    end
+
+    %% ---------- Ecosystems ----------
+    subgraph ECOSYSTEMS["Language Adapters"]
+
+        NODE["Node.js"]
+
+        PYTHON["Python"]
+
+        JAVA["Java"]
+
+        FUTURE["Future Adapters"]
+
+    end
+
+    CLI --> ORCH
+    GUI --> ORCH
+
+    ORCH --> SCANNER
+    SCANNER --> PARSER
+    PARSER --> ADAPTER
+
+    ADAPTER --> NODE
+    ADAPTER --> PYTHON
+    ADAPTER --> JAVA
+    ADAPTER --> FUTURE
+
+    ADAPTER --> RESOLVER
+
+    RESOLVER --> REPOSITORY
+
+    RESOLVER --> METADATA
+
+    REPOSITORY --> LIBRARY
+
+    METADATA --> DATABASE
+
+    RESOLVER --> RUNTIME
+
+    RUNTIME --> LIFECYCLE
+
+    LIFECYCLE --> DATABASE
+
+    LIFECYCLE --> LIBRARY
 ```
+
+> 📖 \*\*Detailed architectural diagrams, interaction flows, lifecycle models, and engineering documentation are available in [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md).
 
 ---
 
 # Features
 
-| Feature | Status |
-|----------|:------:|
-| Shared Dependency Repository | 🚧 |
-| Runtime Provisioning | 🚧 |
-| Version Resolution | 🚧 |
-| Environment Restoration | 🚧 |
-| Collaboration Support | 🚧 |
-| Plugin Architecture | 🚧 |
-| Multi-Ecosystem Support | 🚧 |
-| Dependency Intelligence | 🚧 |
+| Feature                      | Status |
+| ---------------------------- | :----: |
+| Shared Dependency Repository |   🚧   |
+| Runtime Provisioning         |   🚧   |
+| Version Resolution           |   🚧   |
+| Environment Restoration      |   🚧   |
+| Collaboration Support        |   🚧   |
+| Plugin Architecture          |   🚧   |
+| Multi-Ecosystem Support      |   🚧   |
+| Dependency Intelligence      |   🚧   |
 
 ---
 
@@ -207,15 +276,15 @@ examples/
 
 # Documentation
 
-| Document | Status |
-|----------|--------|
-| Software Requirements Specification | ✅ |
-| Architecture Design Document | ✅ |
-| Low-Level Design | ⏳ |
-| Database Design | ⏳ |
-| API Specification | ⏳ |
-| Plugin SDK | ⏳ |
-| Development Guide | ⏳ |
+| Document                            | Status |
+| ----------------------------------- | ------ |
+| Software Requirements Specification | ✅     |
+| Architecture Design Document        | ✅     |
+| Low-Level Design                    | ⏳     |
+| Database Design                     | ⏳     |
+| API Specification                   | ⏳     |
+| Plugin SDK                          | ⏳     |
+| Development Guide                   | ⏳     |
 
 ---
 
